@@ -9,7 +9,7 @@
 ### 一键安装（推荐）
 
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 ```
 
 安装过程中，Webman 插件系统会自动执行 `Webman\ApiDocs\Install::install()` 方法，完成以下操作：
@@ -26,10 +26,10 @@ composer require webman/api-docs
 
 ```bash
 # 1. 复制配置文件
-cp -r vendor/webman/api-docs/config/plugin/webman/api-docs config/plugin/webman/
+cp -r vendor/dasher/webman-docs/config/plugin/dasher/webman-docs config/plugin/webman/
 
 # 2. 复制公共资源
-cp -r vendor/webman/api-docs/public/api-docs public/
+cp -r vendor/dasher/webman-docs/public/api-docs public/
 
 # 3. 重启 Webman
 php start.php restart
@@ -38,7 +38,7 @@ php start.php restart
 ## 插件结构
 
 ```
-webman/api-docs/
+dasher/webman-docs/
 ├── src/
 │   ├── Install.php              # 插件安装类（必需）
 │   ├── Annotation/              # 注解类
@@ -70,7 +70,7 @@ class Install
     const WEBMAN_PLUGIN = true;  // 标记为 Webman 插件
 
     protected static $configPath = [
-        'config/plugin/webman/api-docs',
+        'config/plugin/dasher/webman-docs',
     ];
 
     public static function install()
@@ -100,7 +100,7 @@ class Install
 
 ```json
 {
-    "name": "webman/api-docs",
+    "name": "dasher/webman-docs",
     "type": "library",
     "extra": {
         "webman-plugin": {
@@ -114,7 +114,7 @@ class Install
 
 ## 插件配置
 
-配置文件位于 `config/plugin/webman/api-docs/app.php`：
+配置文件位于 `config/plugin/dasher/webman-docs/app.php`：
 
 ```php
 <?php
@@ -168,7 +168,7 @@ Route::group($prefix, function () {
 修改配置文件：
 
 ```php
-// config/plugin/webman/api-docs/app.php
+// config/plugin/dasher/webman-docs/app.php
 return [
     'enable' => true,  // 设置为 true
 ];
@@ -177,7 +177,7 @@ return [
 ### 禁用插件
 
 ```php
-// config/plugin/webman/api-docs/app.php
+// config/plugin/dasher/webman-docs/app.php
 return [
     'enable' => false,  // 设置为 false
 ];
@@ -192,7 +192,7 @@ php start.php restart
 ## 卸载插件
 
 ```bash
-composer remove webman/api-docs
+composer remove dasher/webman-docs
 ```
 
 卸载时会自动执行 `Install::uninstall()` 方法，清理配置文件。
@@ -212,7 +212,7 @@ composer remove webman/api-docs
         }
     ],
     "require": {
-        "webman/api-docs": "@dev"
+        "dasher/webman-docs": "@dev"
     }
 }
 ```
@@ -231,11 +231,11 @@ A: 检查以下几点：
 1. 确认 `composer.json` 中正确引用了插件
 2. 确认 `Install.php` 中存在 `const WEBMAN_PLUGIN = true;`
 3. 重启 Webman 服务
-4. 检查 `config/plugin/webman/api-docs/` 目录是否存在
+4. 检查 `config/plugin/dasher/webman-docs/` 目录是否存在
 
 ### Q: 如何自定义插件配置？
 
-A: 直接编辑 `config/plugin/webman/api-docs/app.php` 文件，修改后重启 Webman。
+A: 直接编辑 `config/plugin/dasher/webman-docs/app.php` 文件，修改后重启 Webman。
 
 ### Q: 插件会覆盖现有配置吗？
 

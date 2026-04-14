@@ -17,11 +17,11 @@
 ### 方式一：Composer 安装（推荐）
 
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 ```
 
 **Webman 插件系统会自动完成以下操作：**
-1. ✅ 复制配置文件到 `config/plugin/webman/api-docs/`
+1. ✅ 复制配置文件到 `config/plugin/dasher/webman-docs/`
 2. ✅ 注册 API 文档路由
 3. ✅ 复制公共资源文件
 
@@ -34,13 +34,13 @@ composer require webman/api-docs
 #### 1. 复制配置文件
 
 ```bash
-cp -r vendor/webman/api-docs/config/plugin/webman/api-docs config/plugin/webman/
+cp -r vendor/dasher/webman-docs/config/plugin/dasher/webman-docs config/plugin/webman/
 ```
 
 #### 2. 复制公共资源
 
 ```bash
-cp -r vendor/webman/api-docs/public/api-docs public/
+cp -r vendor/dasher/webman-docs/public/api-docs public/
 ```
 
 #### 3. 确认路由已加载
@@ -51,7 +51,7 @@ Webman 插件系统会自动加载路由，无需手动配置。
 
 ## 配置
 
-编辑 `config/plugin/webman/api-docs/app.php`:
+编辑 `config/plugin/dasher/webman-docs/app.php`:
 
 ```php
 <?php
@@ -327,7 +327,7 @@ php vendor/bin/generate-docs.php --output docs/api.yaml --format yaml
 启用文档访问认证：
 
 ```php
-// config/plugin/webman/api-docs/app.php
+// config/plugin/dasher/webman-docs/app.php
 'auth' => [
     'enabled' => true,
     'token' => 'your-secret-token-here',
@@ -361,7 +361,7 @@ http://your-domain/api-docs?token=your-secret-token-here
 API_DOCS_ENABLED=true
 API_DOCS_TOKEN=production-token
 
-// config/plugin/webman/api-docs/app.php
+// config/plugin/dasher/webman-docs/app.php
 'enable' => env('API_DOCS_ENABLED', false),
 'auth' => [
     'enabled' => true,

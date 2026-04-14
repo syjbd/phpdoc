@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use support\Request;
-use Webman\ApiDocs\Annotation as Api;
+use Dasher\WebmanDocs\Annotation as Api;
 
 /**
  * @Api\Group(

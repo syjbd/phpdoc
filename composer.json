@@ -5,19 +5,20 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "walkor",
-            "email": "walkor@workerman.net",
-            "homepage": "https://www.workerman.net",
+            "name": "dasher",
+            "email": "syjbd@example.com",
+            "homepage": "https://github.com/syjbd",
             "role": "Developer"
         }
     ],
     "support": {
-        "issues": "https://github.com/webman-php/api-docs/issues",
-        "source": "https://github.com/webman-php/api-docs"
+        "issues": "https://github.com/syjbd/phpdoc/issues",
+        "source": "https://github.com/syjbd/phpdoc",
+        "docs": "https://github.com/syjbd/phpdoc#readme"
     },
     "require": {
         "php": ">=8.0",
-        "workerman/webman-framework": "^1.0"
+        "workerman/webman-framework": "^1.0|^2.0"
     },
     "suggest": {
         "nikic/php-parser": "^4.0|^5.0 - For advanced code analysis",
@@ -28,12 +29,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Webman\\ApiDocs\\": "src/"
+            "Dasher\\WebmanDocs\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Webman\\ApiDocs\\Tests\\": "tests/"
+            "Dasher\\WebmanDocs\\Tests\\": "tests/"
         }
     },
     "config": {
@@ -41,7 +42,7 @@
     },
     "extra": {
         "webman-plugin": {
-            "class": "Webman\\ApiDocs\\Install"
+            "class": "Dasher\\WebmanDocs\\Install"
         }
     },
     "scripts": {

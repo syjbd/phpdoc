@@ -1,6 +1,6 @@
 <?php
 
-namespace Webman\ApiDocs\Middleware;
+namespace Dasher\WebmanDocs\Middleware;
 
 use support\Request;
 use support\Response;
@@ -12,7 +12,7 @@ class AuthMiddleware
      */
     public function process(Request $request, callable $handler): Response
     {
-        $config = config('plugin.webman.api-docs.app', []);
+        $config = config('plugin.dasher.webman-docs.app', []);
 
         // If auth is not enabled, skip
         if (!($config['auth']['enabled'] ?? false)) {

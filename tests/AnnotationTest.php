@@ -1,10 +1,10 @@
 <?php
 
-namespace Webman\ApiDocs\Tests;
+namespace Dasher\WebmanDocs\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Webman\ApiDocs\Annotation as Api;
-use Webman\ApiDocs\Parser\AnnotationParser;
+use Dasher\WebmanDocs\Annotation as Api;
+use Dasher\WebmanDocs\Parser\AnnotationParser;
 
 class AnnotationTest extends TestCase
 {

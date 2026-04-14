@@ -1,6 +1,6 @@
 <?php
 
-namespace Webman\ApiDocs\Annotation;
+namespace Dasher\WebmanDocs\Annotation;
 
 use Attribute;
 

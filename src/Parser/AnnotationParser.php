@@ -1,10 +1,10 @@
 <?php
 
-namespace Webman\ApiDocs\Parser;
+namespace Dasher\WebmanDocs\Parser;
 
 use ReflectionClass;
 use ReflectionMethod;
-use Webman\ApiDocs\Annotation as Api;
+use Dasher\WebmanDocs\Annotation as Api;
 
 class AnnotationParser
 {

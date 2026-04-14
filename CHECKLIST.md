@@ -18,7 +18,7 @@
 
 ### 配置文件（2个）
 - ✅ `composer.json` - Composer 配置 ⭐ **已更新**
-- ✅ `config/plugin/webman/api-docs/app.php` - 插件配置
+- ✅ `config/plugin/dasher/webman-docs/app.php` - 插件配置
 
 ### 路由文件（1个）
 - ✅ `routes/api-docs.php` - 插件路由
@@ -65,7 +65,7 @@
 | Install.php | ✅ | 已实现，包含 install() 和 uninstall() |
 | WEBMAN_PLUGIN 常量 | ✅ | 定义为 true |
 | composer.json extra 配置 | ✅ | 配置 webman-plugin.class |
-| 配置文件目录 | ✅ | config/plugin/webman/api-docs/ |
+| 配置文件目录 | ✅ | config/plugin/dasher/webman-docs/ |
 | PSR-4 自动加载 | ✅ | Webman\ApiDocs\ 命名空间 |
 
 ### ✅ 推荐项
@@ -116,7 +116,7 @@ XML 文件:       1 个
 
 ```bash
 # 1. 安装（自动完成所有配置）
-composer require webman/api-docs
+composer require dasher/webman-docs
 
 # 2. 重启 Webman
 php start.php restart
@@ -226,7 +226,7 @@ class Install
    git init
    git add .
    git commit -m "Initial release"
-   git remote add origin https://github.com/webman-php/api-docs.git
+   git remote add origin https://github.com/syjbd/phpdoc.git
    git push -u origin main
    git tag v1.0.0
    git push origin v1.0.0

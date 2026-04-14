@@ -1,6 +1,6 @@
 <?php
 
-namespace Webman\ApiDocs;
+namespace Dasher\WebmanDocs;
 
 class Install
 {
@@ -10,7 +10,7 @@ class Install
      * @var array
      */
     protected static $configPath = [
-        'config/plugin/webman/api-docs',
+        'config/plugin/dasher/webman-docs',
     ];
 
     /**

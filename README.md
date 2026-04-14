@@ -1,4 +1,4 @@
-# Webman API Docs
+# Dasher Webman Docs
 
 一个为 Webman 框架设计的自动 API 文档生成器，界面参考 Apifox 和 Hoppscotch。
 
@@ -12,15 +12,16 @@
 - ✅ 支持认证配置
 - ✅ 导出 OpenAPI/Swagger 格式
 - ✅ Webman 插件规范，一键安装
+- ✅ 支持 Webman 1.x 和 2.x
 
 ## 安装
 
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 ```
 
 安装后会自动完成以下操作：
-1. 复制配置文件到 `config/plugin/webman/api-docs/`
+1. 复制配置文件到 `config/plugin/dasher/webman-docs/`
 2. 注册路由
 3. 复制公共资源文件
 
@@ -36,7 +37,7 @@ composer require webman/api-docs
 namespace app\controller;
 
 use support\Request;
-use Webman\ApiDocs\Annotation as Api;
+use Dasher\WebmanDocs\Annotation as Api;
 
 #[Api\Group(name: '用户管理', description: '用户相关接口')]
 class UserController
@@ -97,7 +98,7 @@ class UserController
 
 ## 配置选项
 
-配置文件位于 `config/plugin/webman/api-docs/app.php`：
+配置文件位于 `config/plugin/dasher/webman-docs/app.php`：
 
 ```php
 <?php
@@ -151,7 +152,7 @@ UI 界面采用现代化的设计风格：
 ## 环境要求
 
 - PHP >= 8.0
-- Webman >= 1.0
+- Webman >= 1.0 或 >= 2.0
 - Composer
 
 ## 常见问题
@@ -162,7 +163,11 @@ A: 确保 Webman 已重启，检查路由是否正确加载。
 
 **Q: 注解不生效？**
 
-A: 确认使用了正确的命名空间 `Webman\ApiDocs\Annotation`，并检查 PHP 版本 >= 8.0。
+A: 确认使用了正确的命名空间 `Dasher\WebmanDocs\Annotation`，并检查 PHP 版本 >= 8.0。
+
+**Q: 支持 Webman 2.x 吗？**
+
+A: 是的，完全支持 Webman 1.x 和 2.x。
 
 **Q: 如何启用认证保护？**
 
@@ -171,8 +176,13 @@ A: 修改配置文件中的 `auth.enabled` 为 `true`，并设置 `token`。
 ## 更多文档
 
 - [安装指南](INSTALL.md) - 详细的安装和配置说明
-- [快速开始](QUICKSTART.md) - 5 分钟上手教程
+- [快速开始](QUICKSTART.md) - 3 分钟上手教程
+- [插件说明](WEBMAN-PLUGIN.md) - Webman 插件详细说明
 - [项目结构](STRUCTURE.md) - 代码架构说明
+
+## GitHub
+
+[https://github.com/syjbd/phpdoc](https://github.com/syjbd/phpdoc)
 
 ## License
 

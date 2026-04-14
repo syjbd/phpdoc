@@ -1,6 +1,6 @@
 <?php
 
-namespace Webman\ApiDocs\Parser;
+namespace Dasher\WebmanDocs\Parser;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -65,12 +65,12 @@ class RouteScanner
             'groups' => array_values($groups),
             'endpoints' => $allEndpoints,
             'info' => [
-                'title' => config('plugin.webman.api-docs.app.title', 'API Documentation'),
-                'description' => config('plugin.webman.api-docs.app.description', ''),
-                'version' => config('plugin.webman.api-docs.app.version', '1.0.0'),
+                'title' => config('plugin.dasher.webman-docs.app.title', 'API Documentation'),
+                'description' => config('plugin.dasher.webman-docs.app.description', ''),
+                'version' => config('plugin.dasher.webman-docs.app.version', '1.0.0'),
             ],
-            'servers' => config('plugin.webman.api-docs.app.servers', []),
-            'auth' => config('plugin.webman.api-docs.app.auth', null),
+            'servers' => config('plugin.dasher.webman-docs.app.servers', []),
+            'auth' => config('plugin.dasher.webman-docs.app.auth', null),
         ];
     }
 

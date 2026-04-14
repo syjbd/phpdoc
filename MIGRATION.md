@@ -64,14 +64,14 @@ class Install
 
 **之前**（需要手动配置）:
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 cp vendor/.../config/... config/...
 手动配置路由
 ```
 
 **现在**（一键安装）:
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 # 完成！重启 Webman 即可使用
 ```
 
@@ -87,9 +87,9 @@ composer require webman/api-docs
 
 ### 自动安装机制
 
-当用户执行 `composer require webman/api-docs` 时：
+当用户执行 `composer require dasher/webman-docs` 时：
 
-1. Composer 下载包到 `vendor/webman/api-docs/`
+1. Composer 下载包到 `vendor/dasher/webman-docs/`
 2. Webman 检测到 `WEBMAN_PLUGIN = true`
 3. 自动调用 `Install::install()` 方法
 4. 复制配置文件到项目目录
@@ -121,10 +121,10 @@ composer require webman/api-docs
 
 ```bash
 # 1. 安装包
-composer require webman/api-docs
+composer require dasher/webman-docs
 
 # 2. 手动复制配置
-cp vendor/webman/api-docs/config/... config/...
+cp vendor/dasher/webman-docs/config/... config/...
 
 # 3. 手动配置路由
 编辑 config/route.php，添加 require
@@ -140,7 +140,7 @@ http://domain/api-docs
 
 ```bash
 # 1. 安装包
-composer require webman/api-docs
+composer require dasher/webman-docs
 
 # 2. 重启服务
 php start.php restart
@@ -170,7 +170,7 @@ Install::uninstall()
 
 ### 配置优先级
 
-1. 项目配置：`config/plugin/webman/api-docs/app.php`
+1. 项目配置：`config/plugin/dasher/webman-docs/app.php`
 2. 默认配置：插件内置配置
 
 如果项目配置存在，优先使用项目配置。
@@ -180,7 +180,7 @@ Install::uninstall()
 通过配置文件控制：
 
 ```php
-// config/plugin/webman/api-docs/app.php
+// config/plugin/dasher/webman-docs/app.php
 return [
     'enable' => false,  // 禁用插件
 ];
@@ -213,10 +213,10 @@ composer create-project workerman/webman test-project
 cd test-project
 
 # 安装插件
-composer require webman/api-docs
+composer require dasher/webman-docs
 
 # 检查配置文件是否复制
-ls config/plugin/webman/api-docs/
+ls config/plugin/dasher/webman-docs/
 
 # 启动服务
 php start.php start
@@ -229,10 +229,10 @@ curl http://localhost:8787/api-docs
 
 ```bash
 # 卸载插件
-composer remove webman/api-docs
+composer remove dasher/webman-docs
 
 # 检查配置是否清理
-ls config/plugin/webman/api-docs/  # 应该不存在
+ls config/plugin/dasher/webman-docs/  # 应该不存在
 ```
 
 ## 优势总结

@@ -1,16 +1,16 @@
 <?php
 
 use Webman\Route;
-use Webman\ApiDocs\Controller\ApiDocsController;
+use Dasher\WebmanDocs\Controller\ApiDocsController;
 
 // Get configuration
-$config = config('plugin.webman.api-docs.app', []);
+$config = config('plugin.dasher.webman-docs.app', []);
 $prefix = $config['route']['prefix'] ?? '/api-docs';
 $middleware = $config['route']['middleware'] ?? [];
 
 // Apply authentication middleware if enabled
 if ($config['auth']['enabled'] ?? false) {
-    $middleware[] = \Webman\ApiDocs\Middleware\AuthMiddleware::class;
+    $middleware[] = \Dasher\WebmanDocs\Middleware\AuthMiddleware::class;
 }
 
 // Register routes

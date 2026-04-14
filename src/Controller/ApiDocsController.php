@@ -1,10 +1,10 @@
 <?php
 
-namespace Webman\ApiDocs\Controller;
+namespace Dasher\WebmanDocs\Controller;
 
 use support\Request;
 use support\Response;
-use Webman\ApiDocs\Parser\RouteScanner;
+use Dasher\WebmanDocs\Parser\RouteScanner;
 
 class ApiDocsController
 {
@@ -30,7 +30,7 @@ class ApiDocsController
     public function json(Request $request): Response
     {
         try {
-            $config = config('plugin.webman.api-docs.app', []);
+            $config = config('plugin.dasher.webman-docs.app', []);
             $controllerDirs = $config['controllers'] ?? [];
 
             $scanner = new RouteScanner($controllerDirs);
@@ -55,7 +55,7 @@ class ApiDocsController
     public function export(Request $request): Response
     {
         try {
-            $config = config('plugin.webman.api-docs.app', []);
+            $config = config('plugin.dasher.webman-docs.app', []);
             $controllerDirs = $config['controllers'] ?? [];
 
             $scanner = new RouteScanner($controllerDirs);

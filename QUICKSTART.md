@@ -5,7 +5,7 @@
 ### 步骤 1: 安装插件
 
 ```bash
-composer require webman/api-docs
+composer require dasher/webman-docs
 ```
 
 **安装完成后重启 Webman 即可，无需其他配置！**
@@ -119,7 +119,7 @@ Webman API Docs 是一个标准的 Webman 插件，遵循官方插件规范：
 
 ## 配置选项
 
-创建配置文件 `config/plugin/webman/api-docs/app.php`:
+创建配置文件 `config/plugin/dasher/webman-docs/app.php`:
 
 ```php
 <?php
