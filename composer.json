@@ -1,0 +1,53 @@
+{
+    "name": "webman/api-docs",
+    "description": "Automatic API documentation generator for Webman framework with Apifox/Hoppscotch-style UI",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "walkor",
+            "email": "walkor@workerman.net",
+            "homepage": "https://www.workerman.net",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/webman-php/api-docs/issues",
+        "source": "https://github.com/webman-php/api-docs"
+    },
+    "require": {
+        "php": ">=8.0",
+        "workerman/webman-framework": "^1.0"
+    },
+    "suggest": {
+        "nikic/php-parser": "^4.0|^5.0 - For advanced code analysis",
+        "doctrine/annotations": "^2.0 - For docblock annotation support"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0|^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webman\\ApiDocs\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webman\\ApiDocs\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "webman-plugin": {
+            "class": "Webman\\ApiDocs\\Install"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "docs": "php bin/generate-docs.php"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

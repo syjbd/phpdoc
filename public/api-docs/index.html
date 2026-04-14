@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --border-color: #e5e7eb;
+
+            --sidebar-width: 280px;
+            --header-height: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .sidebar-version {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+        }
+
+        .nav-group {
+            margin-bottom: 8px;
+        }
+
+        .nav-group-title {
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+        }
+
+        .nav-item {
+            padding: 10px 20px 10px 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        .method-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .method-get { background: #dcfce7; color: #166534; }
+        .method-post { background: #dbeafe; color: #1e40af; }
+        .method-put { background: #fef3c7; color: #92400e; }
+        .method-delete { background: #fee2e2; color: #991b1b; }
+        .method-patch { background: #f3e8ff; color: #6b21a8; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .header {
+            height: var(--header-height);
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--bg-secondary);
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* Content Area */
+        .content {
+            padding: 32px;
+            max-width: 1400px;
+        }
+
+        .endpoint-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .endpoint-method {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .endpoint-path {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .endpoint-summary {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+
+        .endpoint-body {
+            padding: 24px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Parameters Table */
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .params-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .params-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .params-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .param-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .param-type {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .param-required {
+            color: var(--danger);
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .param-description {
+            color: var(--text-secondary);
+        }
+
+        .param-example {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            padding: 12px 16px;
+            background: #2d2d2d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-title {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .code-copy {
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid #4b5563;
+            border-radius: 4px;
+            color: #9ca3af;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .code-copy:hover {
+            background: #374151;
+            color: white;
+        }
+
+        .code-content {
+            padding: 16px;
+            overflow-x: auto;
+        }
+
+        .code-content pre {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #d4d4d4;
+        }
+
+        /* Try It Section */
+        .try-it-section {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .try-it-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .try-it-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .response-section {
+            margin-top: 20px;
+        }
+
+        .response-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .status-success { background: #dcfce7; color: #166534; }
+        .status-error { background: #fee2e2; color: #991b1b; }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-state-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-state-description {
+            color: var(--text-secondary);
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title" id="apiTitle">API Docs</div>
+                <div class="sidebar-version" id="apiVersion">v1.0.0</div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-search">
+                    <input type="text" class="search-input" placeholder="搜索 API..." id="searchInput">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="exportDocs()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        导出
+                    </button>
+                    <button class="btn btn-primary" onclick="toggleAuthModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        认证
+                    </button>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let apiData = null;
+        let authToken = localStorage.getItem('api_auth_token') || '';
+
+        // Fetch API documentation
+        async function loadDocs() {
+            try {
+                const response = await fetch('/api-docs/json');
+                apiData = await response.json();
+
+                updateHeader();
+                renderSidebar();
+                renderContent();
+            } catch (error) {
+                console.error('Failed to load docs:', error);
+                document.getElementById('content').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <div class="empty-state-title">加载失败</div>
+                        <div class="empty-state-description">无法加载 API 文档，请检查后端服务</div>
+                    </div>
+                `;
+            }
+        }
+
+        function updateHeader() {
+            if (apiData?.info) {
+                document.getElementById('apiTitle').textContent = apiData.info.title;
+                document.getElementById('apiVersion').textContent = `v${apiData.info.version}`;
+            }
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+
+            if (!apiData?.endpoints?.length) {
+                nav.innerHTML = '<div class="nav-group-title">暂无 API</div>';
+                return;
+            }
+
+            // Group endpoints by tags
+            const groups = {};
+            apiData.endpoints.forEach(endpoint => {
+                const tag = endpoint.tags?.[0] || 'Default';
+                if (!groups[tag]) {
+                    groups[tag] = [];
+                }
+                groups[tag].push(endpoint);
+            });
+
+            let html = '';
+            Object.entries(groups).forEach(([groupName, endpoints]) => {
+                html += `<div class="nav-group">`;
+                html += `<div class="nav-group-title">${groupName}</div>`;
+
+                endpoints.forEach((endpoint, index) => {
+                    const methodClass = `method-${endpoint.method.toLowerCase()}`;
+                    html += `
+                        <div class="nav-item" data-endpoint-id="${groupName}-${index}" onclick="scrollToEndpoint('${groupName}-${index}')">
+                            <span class="method-badge ${methodClass}">${endpoint.method}</span>
+                            <span>${endpoint.summary || endpoint.path}</span>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+
+            nav.innerHTML = html;
+        }
+
+        function renderContent() {
+            const content = document.getElementById('content');
+
+            if (!apiData?.endpoints?.length) {
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <div class="empty-state-title">暂无 API 文档</div>
+                        <div class="empty-state-description">在控制器中添加注解以生成文档</div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group endpoints by tags
+            const groups = {};
+            apiData.endpoints.forEach((endpoint, index) => {
+                const tag = endpoint.tags?.[0] || 'Default';
+                if (!groups[tag]) {
+                    groups[tag] = [];
+                }
+                groups[tag].push({ ...endpoint, originalIndex: index });
+            });
+
+            let html = '';
+            Object.entries(groups).forEach(([groupName, endpoints]) => {
+                html += `<div class="group-section" id="group-${groupName}">`;
+                html += `<h2 style="margin-bottom: 24px; font-size: 24px;">${groupName}</h2>`;
+
+                endpoints.forEach((endpoint, idx) => {
+                    const endpointId = `${groupName}-${idx}`;
+                    html += renderEndpointCard(endpoint, endpointId);
+                });
+
+                html += `</div>`;
+            });
+
+            content.innerHTML = html;
+        }
+
+        function renderEndpointCard(endpoint, endpointId) {
+            const methodClass = `method-${endpoint.method.toLowerCase()}`;
+
+            let html = `
+                <div class="endpoint-card" id="endpoint-${endpointId}">
+                    <div class="endpoint-header">
+                        <span class="endpoint-method ${methodClass}">${endpoint.method}</span>
+                        <span class="endpoint-path">${endpoint.path}</span>
+                        ${endpoint.deprecated ? '<span style="color: var(--warning); font-size: 12px; font-weight: 600;">已弃用</span>' : ''}
+                        <span class="endpoint-summary">${endpoint.summary || ''}</span>
+                    </div>
+                    <div class="endpoint-body">
+            `;
+
+            // Description
+            if (endpoint.description) {
+                html += `
+                    <div class="section">
+                        <div class="description">${endpoint.description}</div>
+                    </div>
+                `;
+            }
+
+            // Parameters
+            const hasParams = endpoint.parameters && (
+                endpoint.parameters.query?.length ||
+                endpoint.parameters.body?.length ||
+                endpoint.parameters.header?.length
+            );
+
+            if (hasParams) {
+                html += `<div class="section"><div class="section-title">请求参数</div>`;
+
+                // Query Parameters
+                if (endpoint.parameters.query?.length) {
+                    html += `
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary);">Query 参数</div>
+                            <table class="params-table">
+                                <thead>
+                                    <tr>
+                                        <th>名称</th>
+                                        <th>类型</th>
+                                        <th>必填</th>
+                                        <th>描述</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    endpoint.parameters.query.forEach(param => {
+                        html += `
+                            <tr>
+                                <td><span class="param-name">${param.name}</span></td>
+                                <td><span class="param-type">${param.type}</span></td>
+                                <td>${param.required ? '<span class="param-required">是</span>' : '否'}</td>
+                                <td>
+                                    <div class="param-description">${param.description || ''}</div>
+                                    ${param.example !== undefined ? `<div class="param-example">示例: ${JSON.stringify(param.example)}</div>` : ''}
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    html += `</tbody></table></div>`;
+                }
+
+                // Body Parameters
+                if (endpoint.parameters.body?.length) {
+                    html += `
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary);">Body 参数</div>
+                            <table class="params-table">
+                                <thead>
+                                    <tr>
+                                        <th>名称</th>
+                                        <th>类型</th>
+                                        <th>必填</th>
+                                        <th>描述</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    endpoint.parameters.body.forEach(param => {
+                        html += `
+                            <tr>
+                                <td><span class="param-name">${param.name}</span></td>
+                                <td><span class="param-type">${param.type}</span></td>
+                                <td>${param.required ? '<span class="param-required">是</span>' : '否'}</td>
+                                <td>
+                                    <div class="param-description">${param.description || ''}</div>
+                                    ${param.example !== undefined ? `<div class="param-example">示例: ${JSON.stringify(param.example)}</div>` : ''}
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    html += `</tbody></table></div>`;
+                }
+
+                html += `</div>`;
+            }
+
+            // Responses
+            if (endpoint.responses?.length) {
+                html += `<div class="section"><div class="section-title">响应</div>`;
+
+                endpoint.responses.forEach(response => {
+                    const statusColor = response.status >= 200 && response.status < 300 ? 'status-success' : 'status-error';
+
+                    html += `
+                        <div style="margin-bottom: 16px;">
+                            <div class="response-status ${statusColor}">
+                                <span>${response.status}</span>
+                                <span>${response.description}</span>
+                            </div>
+                    `;
+
+                    if (response.schema) {
+                        html += `
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span class="code-title">Response Schema</span>
+                                    <button class="code-copy" onclick="copyCode(this)">复制</button>
+                                </div>
+                                <div class="code-content">
+                                    <pre>${JSON.stringify(response.schema, null, 2)}</pre>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    html += `</div>`;
+                });
+
+                html += `</div>`;
+            }
+
+            // Try It section
+            html += `
+                <div class="try-it-section">
+                    <div class="try-it-header">
+                        <div class="try-it-title">在线测试</div>
+                        <button class="btn btn-primary" onclick="testEndpoint('${endpoint.path}', '${endpoint.method}', '${endpointId}')">
+                            发送请求
+                        </button>
+                    </div>
+            `;
+
+            // Form for parameters
+            if (endpoint.parameters?.body?.length) {
+                html += `<div class="form-group"><label class="form-label">Request Body (JSON)</label>`;
+                html += `<textarea class="form-textarea" id="body-${endpointId}" placeholder='{`;
+
+                const bodyExample = {};
+                endpoint.parameters.body.forEach(param => {
+                    bodyExample[param.name] = param.example || '';
+                });
+                html += JSON.stringify(bodyExample, null, 2);
+                html += `}'></textarea></div>`;
+            }
+
+            if (endpoint.parameters?.query?.length) {
+                html += `<div class="form-group"><label class="form-label">Query Parameters</label>`;
+                html += `<input type="text" class="form-input" id="query-${endpointId}" placeholder="?key=value&..."></div>`;
+            }
+
+            html += `
+                    <div class="response-section" id="response-${endpointId}" style="display: none;">
+                        <div class="section-title">响应</div>
+                        <div class="code-block">
+                            <div class="code-content">
+                                <pre id="response-content-${endpointId}"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            html += `</div></div>`;
+
+            return html;
+        }
+
+        function scrollToEndpoint(endpointId) {
+            const element = document.getElementById(`endpoint-${endpointId}`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Update active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelector(`[data-endpoint-id="${endpointId}"]`)?.classList.add('active');
+            }
+        }
+
+        async function testEndpoint(path, method, endpointId) {
+            const responseDiv = document.getElementById(`response-${endpointId}`);
+            const responseContent = document.getElementById(`response-content-${endpointId}`);
+
+            responseDiv.style.display = 'block';
+            responseContent.textContent = 'Sending request...';
+
+            try {
+                let url = path;
+
+                // Add query parameters
+                const queryInput = document.getElementById(`query-${endpointId}`);
+                if (queryInput && queryInput.value) {
+                    url += (url.includes('?') ? '&' : '?') + queryInput.value;
+                }
+
+                // Prepare request options
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                };
+
+                // Add auth token if exists
+                if (authToken) {
+                    options.headers['Authorization'] = `Bearer ${authToken}`;
+                }
+
+                // Add body
+                const bodyInput = document.getElementById(`body-${endpointId}`);
+                if (bodyInput && bodyInput.value) {
+                    options.body = bodyInput.value;
+                }
+
+                const startTime = performance.now();
+                const response = await fetch(url, options);
+                const endTime = performance.now();
+
+                const data = await response.json();
+                const duration = Math.round(endTime - startTime);
+
+                responseContent.textContent = `Status: ${response.status} ${response.statusText}\nTime: ${duration}ms\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                responseContent.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block');
+            const code = codeBlock.querySelector('pre').textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '已复制!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function toggleAuthModal() {
+            const token = prompt('请输入认证 Token (Bearer):', authToken);
+            if (token !== null) {
+                authToken = token;
+                localStorage.setItem('api_auth_token', token);
+            }
+        }
+
+        function exportDocs() {
+            if (!apiData) return;
+
+            const blob = new Blob([JSON.stringify(apiData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'api-docs.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Search functionality
+        document.getElementById('searchInput')?.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+
+            if (!searchTerm) {
+                document.querySelectorAll('.endpoint-card').forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+
+            document.querySelectorAll('.endpoint-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        // Initialize
+        loadDocs();
+    </script>
+</body>
+</html>
