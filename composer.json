@@ -1,5 +1,5 @@
 {
-    "name": "webman/api-docs",
+    "name": "dasher/webman-docs",
     "description": "Automatic API documentation generator for Webman framework with Apifox/Hoppscotch-style UI",
     "type": "library",
     "license": "MIT",
